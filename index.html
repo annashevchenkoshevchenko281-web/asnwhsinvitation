@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+    }
+    .clickable {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s ease, opacity 0.3s ease;
+    }
+    .clickable:active {
+      transform: scale(0.98);
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .envelope-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .sheet-hotspot {
+      position: absolute;
+      top: 18%;
+      left: 18%;
+      width: 64%;
+      height: 50%;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #666666;
+    }
+    .hidden {
+      display: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Шаг 1: закрытый конверт -->
+    <div id="step-closed" class="clickable fade-in" onclick="openEnvelope()">
+      <img src="IMG_0756.png" alt="Закрытый конверт" />
+      <p class="hint">Нажми на конверт</p>
+    </div>
+
+    <!-- Шаг 2: открытый конверт (кликабельна только область белого листа) -->
+    <div id="step-open" class="hidden fade-in">
+      <div class="envelope-wrap">
+        <img src="IMG_0754.jpeg" alt="Открытый конверт" />
+        <div class="sheet-hotspot" onclick="openInvite()" aria-label="Открыть приглашение"></div>
+      </div>
+      <p class="hint">Нажми на лист</p>
+    </div>
+
+    <!-- Шаг 3: готовое приглашение -->
+    <div id="step-invite" class="hidden fade-in">
+      <img src="IMG_6820.jpeg" alt="Приглашение" />
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      document.getElementById("step-closed").classList.add("hidden");
+      document.getElementById("step-open").classList.remove("hidden");
+    }
+    function openInvite() {
+      document.getElementById("step-open").classList.add("hidden");
+      document.getElementById("step-invite").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
